@@ -1,0 +1,42 @@
+{
+  "name": "clinica-fisioterapia",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Aplicación web PWA para clínica de fisioterapia, construida con Next.js, Tailwind CSS y soporte PWA nativo.",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint",
+    "type-check": "tsc --noEmit",
+    "worker": "node scripts/reminder-worker.js",
+    "worker:watch": "node --watch scripts/reminder-worker.js"
+  },
+  "dependencies": {
+    "@calcom/embed-react": "1.5.1",
+    "@libsql/client": "^0.14.0",
+    "framer-motion": "^12.40.0",
+    "next": "14.2.35",
+    "node-cron": "^3.0.3",
+    "qrcode-terminal": "^0.12.0",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "whatsapp-web.js": "^1.26.0"
+  },
+  "devDependencies": {
+    "@ducanh2912/next-pwa": "10.2.7",
+    "@types/node": "20.14.10",
+    "@types/node-cron": "^3.0.11",
+    "@types/react": "18.3.3",
+    "@types/react-dom": "18.3.0",
+    "autoprefixer": "10.4.19",
+    "eslint": "8.57.0",
+    "eslint-config-next": "14.2.35",
+    "postcss": "8.4.49",
+    "tailwindcss": "3.4.6",
+    "typescript": "5.5.3"
+  },
+  "engines": {
+    "node": ">=18.17.0"
+  }
+}
