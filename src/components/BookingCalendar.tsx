@@ -8,18 +8,21 @@ interface BookingCalendarProps {
   calLink?: string;
   /** Identificador del namespace del embed. */
   namespace?: string;
+  /** Layout para escritorio (móvil siempre usa column_view). */
+  desktopLayout?: "month_view" | "week_view" | "column_view";
 }
 
 export default function BookingCalendar({
   calLink,
   namespace = "booking",
+  desktopLayout = "month_view",
 }: BookingCalendarProps) {
   useEffect(() => {
     if (!calLink) return;
     // En móvil (< 640px) usamos column_view para que fecha y horarios
     // queden en una sola columna sin cortar contenido
     const isMobile = typeof window !== "undefined" && window.innerWidth < 640;
-    const layout = isMobile ? "column_view" : "month_view";
+    const layout = isMobile ? "column_view" : desktopLayout;
 
     (async () => {
       const cal = await getCalApi({ namespace });
@@ -33,7 +36,7 @@ export default function BookingCalendar({
         layout,
       });
     })();
-  }, [calLink, namespace]);
+  }, [calLink, namespace, desktopLayout]);
 
   if (!calLink) {
     return (
@@ -42,11 +45,15 @@ export default function BookingCalendar({
           Reservas en línea próximamente
         </p>
         <p className="max-w-sm text-sm text-neutral-500">
-          Configura tu enlace de Cal.com en la variable
+          Configura tus enlaces de Cal.com en
           <code className="mx-1 rounded bg-neutral-100 px-1.5 py-0.5 text-xs">
-            NEXT_PUBLIC_CAL_LINK
+            NEXT_PUBLIC_CAL_LINK_INITIAL
           </code>
-          para habilitar la agenda. Mientras tanto, escríbenos a
+          y
+          <code className="mx-1 rounded bg-neutral-100 px-1.5 py-0.5 text-xs">
+            NEXT_PUBLIC_CAL_LINK_FOLLOWUP
+          </code>
+          para habilitar la agenda completa. Mientras tanto, escríbenos a
           contacto@cirf.clinic.
         </p>
       </div>
@@ -58,7 +65,14 @@ export default function BookingCalendar({
       namespace={namespace}
       calLink={calLink}
       style={{ width: "100%", height: "100%", overflow: "scroll" }}
-      config={{ theme: "light" }}
+      config={{
+        theme: "light",
+        layout: desktopLayout,
+        // Nombre vacío para que el paciente lo llene (no pre-llena con el dueño)
+        name: "",
+        // Pre-selecciona México (+52) en el campo de teléfono
+        smsReminderNumber: "+52",
+      }}
     />
   );
 }

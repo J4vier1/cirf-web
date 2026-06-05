@@ -32,6 +32,8 @@ next-env.d.ts
 # Datos locales (SQLite + sesión WhatsApp)
 /data/*.db
 /data/wwebjs_auth/
+/data/reminder-worker.lock
+/.wwebjs_cache/
 
 # PWA generated files
 /public/sw.js
