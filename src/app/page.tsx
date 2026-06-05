@@ -210,7 +210,7 @@ export default function Home() {
 
           <FadeIn delay={0.15}>
             <div className="overflow-hidden rounded-3xl border border-neutral-200 bg-white shadow-sm">
-              <div className="h-[640px]">
+              <div className="h-[780px] sm:h-[640px]">
                 <BookingCalendar calLink={process.env.NEXT_PUBLIC_CAL_LINK} />
               </div>
             </div>

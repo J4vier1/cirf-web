@@ -16,20 +16,21 @@ export default function BookingCalendar({
 }: BookingCalendarProps) {
   useEffect(() => {
     if (!calLink) return;
+    // En móvil (< 640px) usamos column_view para que fecha y horarios
+    // queden en una sola columna sin cortar contenido
+    const isMobile = typeof window !== "undefined" && window.innerWidth < 640;
+    const layout = isMobile ? "column_view" : "month_view";
+
     (async () => {
       const cal = await getCalApi({ namespace });
       cal("ui", {
         theme: "light",
         cssVarsPerTheme: {
-          light: {
-            "cal-brand": "#000000",
-          },
-          dark: {
-            "cal-brand": "#000000",
-          },
+          light: { "cal-brand": "#000000" },
+          dark:  { "cal-brand": "#000000" },
         },
         hideEventTypeDetails: false,
-        layout: "month_view",
+        layout,
       });
     })();
   }, [calLink, namespace]);
@@ -57,7 +58,7 @@ export default function BookingCalendar({
       namespace={namespace}
       calLink={calLink}
       style={{ width: "100%", height: "100%", overflow: "scroll" }}
-      config={{ layout: "month_view", theme: "light" }}
+      config={{ theme: "light" }}
     />
   );
 }

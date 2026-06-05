@@ -10,7 +10,8 @@
     "lint": "next lint",
     "type-check": "tsc --noEmit",
     "worker": "node scripts/reminder-worker.js",
-    "worker:watch": "node --watch scripts/reminder-worker.js"
+    "worker:watch": "node --watch scripts/reminder-worker.js",
+    "test:reminder": "node scripts/test-reminder.js"
   },
   "dependencies": {
     "@calcom/embed-react": "1.5.1",
