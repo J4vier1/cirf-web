@@ -192,9 +192,11 @@ export default function Home() {
 
       {/* ── AGENDA ───────────────────────────────────────── */}
       <section id="agenda" className="bg-neutral-50">
-        <div className="mx-auto max-w-6xl px-6 py-28 sm:px-8">
+        <div className="mx-auto max-w-6xl px-6 py-24 sm:px-8">
+
+          {/* Encabezado centrado */}
           <FadeIn>
-            <div className="mb-16 flex flex-col items-center text-center">
+            <div className="mb-12 flex flex-col items-center text-center">
               <span className="mb-4 text-xs font-medium uppercase tracking-widest text-neutral-400">
                 Reserva en línea
               </span>
@@ -202,19 +204,60 @@ export default function Home() {
                 Agenda tu cita
               </h2>
               <div className="mx-auto mt-5 h-px w-12 bg-neutral-300" />
-              <p className="mx-auto mt-6 max-w-lg text-sm leading-relaxed text-neutral-500">
-                Elige el día y horario que mejor se adapte a ti — confirmación inmediata en tu correo.
-              </p>
             </div>
           </FadeIn>
 
-          <FadeIn delay={0.15}>
-            <div className="overflow-hidden rounded-3xl border border-neutral-200 bg-white shadow-sm">
-              <div className="h-[780px] sm:h-[640px]">
+          {/* Layout 2 columnas */}
+          <div className="grid grid-cols-1 gap-0 overflow-hidden rounded-3xl border border-neutral-200 bg-white shadow-sm lg:grid-cols-[300px_1fr]">
+
+            {/* Panel izquierdo — información de la cita */}
+            <FadeIn direction="left">
+              <div className="flex flex-col justify-between gap-8 border-b border-neutral-100 bg-neutral-50 p-8 lg:border-b-0 lg:border-r">
+                <div>
+                  <p className="text-xs font-medium uppercase tracking-widest text-neutral-400">Consulta</p>
+                  <p className="mt-2 font-serif text-2xl font-medium text-neutral-900">Evaluación inicial</p>
+
+                  <ul className="mt-6 space-y-4">
+                    <li className="flex items-start gap-3 text-sm text-neutral-600">
+                      <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-neutral-900 text-[10px] text-white">⏱</span>
+                      30 minutos de consulta
+                    </li>
+                    <li className="flex items-start gap-3 text-sm text-neutral-600">
+                      <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-neutral-900 text-[10px] text-white">📍</span>
+                      Ixtapan de la Sal, Estado de México
+                    </li>
+                    <li className="flex items-start gap-3 text-sm text-neutral-600">
+                      <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-neutral-900 text-[10px] text-white">✓</span>
+                      Confirmación inmediata por correo
+                    </li>
+                    <li className="flex items-start gap-3 text-sm text-neutral-600">
+                      <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-neutral-900 text-[10px] text-white">🔔</span>
+                      Recordatorio 24h antes
+                    </li>
+                  </ul>
+                </div>
+
+                <div className="space-y-2 border-t border-neutral-200 pt-6">
+                  <p className="text-xs font-medium uppercase tracking-widest text-neutral-400">¿Preguntas?</p>
+                  <a
+                    href="mailto:contacto@cirf.clinic"
+                    className="block text-sm text-neutral-700 underline underline-offset-4 hover:text-neutral-900 transition-colors"
+                  >
+                    contacto@cirf.clinic
+                  </a>
+                  <p className="text-xs text-neutral-400">Lun – Vie, 8am – 7pm</p>
+                </div>
+              </div>
+            </FadeIn>
+
+            {/* Panel derecho — calendario Cal.com */}
+            <FadeIn delay={0.1}>
+              <div className="h-[700px] lg:h-[620px]">
                 <BookingCalendar calLink={process.env.NEXT_PUBLIC_CAL_LINK} />
               </div>
-            </div>
-          </FadeIn>
+            </FadeIn>
+
+          </div>
         </div>
       </section>
 

@@ -29,7 +29,7 @@ export default function BookingCalendar({
           light: { "cal-brand": "#000000" },
           dark:  { "cal-brand": "#000000" },
         },
-        hideEventTypeDetails: false,
+        hideEventTypeDetails: true,
         layout,
       });
     })();
