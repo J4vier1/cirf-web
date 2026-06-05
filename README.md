@@ -160,8 +160,11 @@ npm run dev
 
 | Variable | Descripción | Ejemplo |
 |---|---|---|
-| `NEXT_PUBLIC_CAL_LINK` | Slug del evento de Cal.com | `usuario/30min` |
+| `NEXT_PUBLIC_CAL_LINK_INITIAL` | Slug del evento de primera cita (recomendado 60 min) | `usuario/evaluacion-inicial-60min` |
+| `NEXT_PUBLIC_CAL_LINK_FOLLOWUP` | Slug del evento de seguimiento (ej. 30 min) | `usuario/seguimiento-30min` |
+| `NEXT_PUBLIC_CAL_LINK` | Fallback si no defines los dos enlaces anteriores | `usuario/30min` |
 | `CAL_WEBHOOK_SECRET` | Secret HMAC para validar webhooks | `sha256hex...` |
+| `WHATSAPP_PAIRING_PHONE` | (Opcional) Número para vinculación por código sin QR | `+52XXXXXXXXXX` |
 
 > **Regla de oro:** nunca subas `.env.local` a Git. Ya está excluido en `.gitignore`.
 
@@ -189,9 +192,10 @@ npm run worker:watch  # Iniciar worker con reinicio automático (desarrollo)
 
 [Cal.com](https://cal.com) es la plataforma de agendamiento de citas. Se integra de dos formas:
 
-**1. Embed visual (`BookingCalendar.tsx`)**
+**1. Embed visual (`AgendaSection.tsx` + `BookingCalendar.tsx`)**
 
-El calendario se renderiza dentro de un `<iframe>` usando `@calcom/embed-react`. El paciente puede ver disponibilidad, elegir horario y confirmar la cita sin salir del sitio.
+La agenda muestra dos modalidades de reserva: **Primera cita** y **Seguimiento**.
+En escritorio se fuerza vista **semanal** (`week_view`) y en móvil se usa **columna** (`column_view`) para mantener legibilidad y selección rápida de horarios.
 
 ```typescript
 // src/components/BookingCalendar.tsx
@@ -201,9 +205,18 @@ import Cal, { getCalApi } from "@calcom/embed-react";
 getCalApi()["ui"]({
   theme: "light",
   cssVarsPerTheme: { light: { "cal-brand": "#000000" } },
-  hideEventTypeDetails: false,
-  layout: "month_view",
+  hideEventTypeDetails: true,
+  layout: "week_view", // en móvil se adapta a column_view
 });
+```
+
+Los enlaces de evento se inyectan con variables de entorno independientes:
+
+```typescript
+<AgendaSection
+  initialCalLink={process.env.NEXT_PUBLIC_CAL_LINK_INITIAL}
+  followUpCalLink={process.env.NEXT_PUBLIC_CAL_LINK_FOLLOWUP}
+/>
 ```
 
 **2. Webhook (`/api/webhooks/cal`)**
